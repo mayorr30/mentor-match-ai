@@ -12,4 +12,4 @@ scikit-learn==1.6.0
 pymorphy3==2.0.2
 faker==33.1.0
 pytest==8.3.4
-httpx==0.28.1
+httpx==0.28.1python-multipart==0.0.20
