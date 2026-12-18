@@ -22,3 +22,7 @@ npm-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local SQLite DB
+*.db
+*.sqlite3
