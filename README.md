@@ -17,41 +17,28 @@ docker compose up --build -d
 - **Веб-интерфейс (SPA):** `http://localhost`
 - **Документация API (Swagger):** `http://localhost:8000/docs`
 
-## Локальный запуск (без Docker)
-1. **Backend:**
-   ```bash
-   python -m venv .venv
-   .\.venv\Scripts\pip install -r backend/requirements.txt
-   \$env:PYTHONPATH = "backend"
-   .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
-   ```
-2. **Frontend:**
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   Приложение откроется на `http://localhost:5173`.
 
-## Настройка и запуск в PyCharm
 
-1. **Открытие проекта:** запустите PyCharm и откройте корневую директорию `mentor-match-ai` (`File -> Open`).
-2. **Виртуальное окружение Python (`.venv`):**
-   - Откройте `Settings -> Project: mentor-match-ai -> Python Interpreter -> Add Interpreter -> Add Local Interpreter`.
-   - Создайте или выберите окружение `.venv` (Python 3.12+) в корне репозитория.
-3. **Установка зависимостей (встроенный Terminal в PyCharm):**
-   ```powershell
-   .\.venv\Scripts\pip install -r backend/requirements.txt
-   cd frontend
-   npm.cmd install
-   cd ..
-   ```
-4. **Настройка путей импорта и БД:**
-   - В дереве проекта нажмите правой кнопкой на папку `backend` и выберите `Mark Directory as -> Sources Root` (чтобы PyCharm корректно видел импорты `app.*`).
-   - При первом запуске заполните локальную БД: `.\.venv\Scripts\python backend/scripts/seed.py`.
-5. **Запуск:**
-   - **Единый сервер (Backend + собранный Frontend):** создайте конфигурацию `Python` с путём к скрипту `run.py` и нажмите `Run`.
-   - **Режим разработки:** запустите FastAPI (`uvicorn app.main:app --reload --port 8000` с переменной `PYTHONPATH=backend`) и во втором терминале `npm.cmd run dev` в папке `frontend`.
+## Локальный запуск (Backend + Frontend в одном процессе)
+
+1. **Установка зависимостей Python и Node.js** (нажмите кнопку `>>` слева от блока в PyCharm):
+
+```bash
+pip install -r backend/requirements.txt
+npm.cmd install --prefix frontend
+```
+
+2. **Сборка фронтенда** (раздаётся автоматически через роутер FastAPI):
+
+```bash
+npm.cmd run build --prefix frontend
+```
+
+3. **Запуск единого сервера** (приложение откроется на http://127.0.0.1:8000, Swagger API — на http://127.0.0):
+
+```bash
+python run.py
+```
 
 ## Запуск автотестов
 ```bash
