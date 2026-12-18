@@ -20,3 +20,15 @@ class UserUpdate(BaseModel):
     goal: str | None = Field(default=None, max_length=100)
     timezone_offset: int | None = Field(default=None, ge=-12, le=14)
     skills: list[UserSkillIn] | None = None
+
+
+class TagSuggestRequest(BaseModel):
+    text: str = Field(min_length=3, max_length=2000)
+    top_k: int = Field(default=5, ge=1, le=10)
+
+
+class TagSuggestionOut(BaseModel):
+    skill_id: int
+    skill_name: str
+    category: str
+    confidence: float
