@@ -1,30 +1,44 @@
-\# AI-система подбора наставников и подопечных (MentorMatch AI)
+# MentorMatch AI — Интеллектуальная система подбора наставников и подопечных
 
+Веб-платформа для автоматизированного поиска менторов и менти на основе асимметричной модели компетенций, целей развития и часовых поясов с поддержкой ML-извлечения тегов из текста анкеты.
 
+## Ключевые возможности
+- **Математическое ранжирование ($\text{Score} \in [0; 1]$):** взвешенная оценка совместимости ($0.65 \cdot S_{\text{skills}} + 0.20 \cdot S_{\text{goal}} + 0.15 \cdot S_{\text{tz}}$) с учётом педагогической пригодности уровней владения ($L \in \{1..4\}$).
+- **Лёгкий ML-модуль автотегов:** морфологическая лемматизация (`pymorphy3`), векторизация `TF-IDF` (`scikit-learn`) и косинусное сходство по справочнику из 28 навыков.
+- **Синтетическая база и демо-режим:** генератор 80 согласованных профилей по 5 IT-архетипам (`Faker`) и вход в 1 клик для демонстрации.
+- **Авторизация и SPA:** JWT-аутентификация (`OAuth2 Password Bearer`), интерфейс на React + Tailwind CSS, покрытие автотестами `pytest`.
 
-MVP веб-сервиса для автоматизированного сопоставления менторов и менти на основе навыков, уровней владения, целей развития и часового пояса, дополненный ML-модулем автотегов по описанию профиля.
+## Быстрый запуск через Docker Compose
+```bash
+cp .env.example .env
+docker compose up --build -d
+```
+После запуска:
+- **Веб-интерфейс (SPA):** `http://localhost`
+- **Документация API (Swagger):** `http://localhost:8000/docs`
 
+## Локальный запуск (без Docker)
+1. **Backend:**
+   ```bash
+   python -m venv .venv
+   .\.venv\Scripts\pip install -r backend/requirements.txt
+   \$env:PYTHONPATH = "backend"
+   .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
+   ```
+2. **Frontend:**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   Приложение откроется на `http://localhost:5173`.
 
+## Запуск автотестов
+```bash
+.\.venv\Scripts\pytest -v
+```
 
-\## Стек технологий
-
-\- \*\*Backend:\*\* Python 3.12+, FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL 16
-
-\- \*\*ML \& Data:\*\* scikit-learn (TF-IDF + Cosine Similarity), pymorphy3, Faker
-
-\- \*\*Frontend:\*\* React, Vite, Tailwind CSS
-
-\- \*\*DevOps:\*\* Docker, Docker Compose, GitHub Projects / Ruff
-
-
-
-\## Структура репозитория
-
-\- `/backend` — REST API, ORM-модели, логика матчинга, ML-автотеги, генератор профилей и тесты
-
-\- `/frontend` — клиентское SPA-приложение
-
-\- `/docs` — техническая документация и математическое обоснование алгоритмов
-
-
-
+## Документация проекта (`/docs`)
+- `docs/matching_math.md` — математическое обоснование формулы подбора и TF-IDF алгоритма.
+- `docs/architecture.md` — схема реляционной БД и спецификация REST API.
+- `docs/presentations/` — презентации к показам и защите на учебно-научном семинаре.
