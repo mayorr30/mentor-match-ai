@@ -26,3 +26,6 @@ Thumbs.db
 # Local SQLite DB
 *.db
 *.sqlite3
+
+.npm_cache/
+.pip_cache/
